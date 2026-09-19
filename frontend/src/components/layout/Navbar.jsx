@@ -69,7 +69,7 @@ export default function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          {/*  Login/Register temporarily disabled
+          
            {!user && (
             <>
               <Link to="/login" className="btn-ghost">
@@ -79,7 +79,7 @@ export default function Navbar() {
                 Get Started
               </Link>
             </>
-          )} */}
+          )} 
           {user && (
             <div className="relative flex items-center gap-2">
               {user.role === "USER" && (
