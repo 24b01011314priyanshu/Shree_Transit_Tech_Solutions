@@ -1,0 +1,96 @@
+import { useState } from "react";
+import { Mail, Phone, MapPin, Send } from "lucide-react";
+import api from "../../api/axios";
+import PageHeader from "./PageHeader";
+import Reveal from "../../components/common/Reveal";
+import { useToast } from "../../context/ToastContext";
+
+const initial = { name: "", email: "", phone: "", subject: "", message: "" };
+
+export default function Contact() {
+  const [form, setForm] = useState(initial);
+  const [loading, setLoading] = useState(false);
+  const { showToast } = useToast();
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      await api.post("/contact", form);
+      showToast("Message sent. We'll get back to you within one business day.", "success");
+      setForm(initial);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Something went wrong. Please try again.", "error");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div>
+      <PageHeader eyebrow="Contact" title="Let's talk about your project" description="Tell us a bit about what you're building and we'll follow up within one business day." />
+      <section className="section-y">
+        <div className="container-x grid gap-12 lg:grid-cols-5">
+          <Reveal type="slideRight" className="lg:col-span-2">
+            <h2 className="text-xl font-bold text-ink">Get in touch</h2>
+            <div className="mt-6 space-y-5">
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Mail className="h-5 w-5" /></span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Email</p>
+                  <p className="text-sm text-muted">hello@novatech.dev</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Phone className="h-5 w-5" /></span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Phone</p>
+                  <p className="text-sm text-muted">+1 (555) 010-0199</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><MapPin className="h-5 w-5" /></span>
+                <div>
+                  <p className="text-sm font-semibold text-ink">Office</p>
+                  <p className="text-sm text-muted">Remote-first, with hubs in NYC and Bengaluru</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="lg:col-span-3">
+            <form onSubmit={handleSubmit} className="card space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="label">Name</label>
+                  <input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                </div>
+                <div>
+                  <label className="label">Email</label>
+                  <input type="email" required className="input" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="label">Phone (optional)</label>
+                  <input className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                </div>
+                <div>
+                  <label className="label">Subject</label>
+                  <input required className="input" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} />
+                </div>
+              </div>
+              <div>
+                <label className="label">Message</label>
+                <textarea required rows={5} className="input" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+              </div>
+              <button disabled={loading} className="btn-primary">
+                {loading ? "Sending..." : "Send message"} <Send className="h-4 w-4" />
+              </button>
+            </form>
+          </Reveal>
+        </div>
+      </section>
+    </div>
+  );
+}

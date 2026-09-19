@@ -1,0 +1,128 @@
+import { useEffect, useState } from "react";
+import { ClipboardList } from "lucide-react";
+import api from "../../api/axios";
+import { useToast } from "../../context/ToastContext";
+import Badge from "../../components/ui/Badge";
+import Modal from "../../components/ui/Modal";
+import EmptyState from "../../components/ui/EmptyState";
+import PageLoader from "../../components/common/PageLoader";
+
+const statuses = ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"];
+const filterOptions = ["ALL", ...statuses];
+
+export default function AdminRequests() {
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState("ALL");
+  const [active, setActive] = useState(null);
+  const [status, setStatus] = useState("");
+  const [adminNote, setAdminNote] = useState("");
+  const [saving, setSaving] = useState(false);
+  const { showToast } = useToast();
+
+  function load() {
+    api.get("/requests").then((res) => setRequests(res.data.requests)).finally(() => setLoading(false));
+  }
+  useEffect(load, []);
+
+  function openRequest(r) {
+    setActive(r);
+    setStatus(r.status);
+    setAdminNote(r.adminNote || "");
+  }
+
+  async function handleSave() {
+    setSaving(true);
+    try {
+      await api.patch(`/requests/${active.id}`, { status, adminNote });
+      showToast("Request updated.", "success");
+      setActive(null);
+      load();
+    } catch (err) {
+      showToast(err.response?.data?.message || "Something went wrong.", "error");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const filtered = filter === "ALL" ? requests : requests.filter((r) => r.status === filter);
+
+  if (loading) return <PageLoader />;
+
+  return (
+    <div className="space-y-6">
+      <h2 className="text-xl font-bold text-ink">Service requests</h2>
+
+      <div className="flex flex-wrap gap-2">
+        {filterOptions.map((s) => (
+          <button
+            key={s}
+            onClick={() => setFilter(s)}
+            className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+              filter === s ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink hover:border-brand-500"
+            }`}
+          >
+            {s.replace("_", " ")}
+          </button>
+        ))}
+      </div>
+
+      {filtered.length === 0 ? (
+        <EmptyState icon={ClipboardList} title="No requests found" />
+      ) : (
+        <div className="card !p-0 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
+                <th className="px-6 py-3">Title</th>
+                <th className="px-6 py-3">Client</th>
+                <th className="px-6 py-3">Service</th>
+                <th className="px-6 py-3">Status</th>
+                <th className="px-6 py-3">Submitted</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((r) => (
+                <tr key={r.id} onClick={() => openRequest(r)} className="cursor-pointer border-b border-line last:border-0 hover:bg-section">
+                  <td className="px-6 py-3.5 font-medium text-ink">{r.title}</td>
+                  <td className="px-6 py-3.5 text-muted">{r.user?.name}</td>
+                  <td className="px-6 py-3.5 text-muted">{r.service?.title}</td>
+                  <td className="px-6 py-3.5"><Badge status={r.status}>{r.status.replace("_", " ")}</Badge></td>
+                  <td className="px-6 py-3.5 text-muted">{new Date(r.createdAt).toLocaleDateString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <Modal open={!!active} onClose={() => setActive(null)} title={active?.title} wide>
+        {active && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div><p className="text-xs font-semibold uppercase text-muted">Client</p><p className="mt-1 text-ink">{active.user?.name} ({active.user?.email})</p></div>
+              <div><p className="text-xs font-semibold uppercase text-muted">Service</p><p className="mt-1 text-ink">{active.service?.title}</p></div>
+              <div><p className="text-xs font-semibold uppercase text-muted">Budget</p><p className="mt-1 text-ink">{active.budget.replaceAll("_", " ")}</p></div>
+              <div><p className="text-xs font-semibold uppercase text-muted">Timeline</p><p className="mt-1 text-ink">{active.timeline.replaceAll("_", " ")}</p></div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase text-muted">Description</p>
+              <p className="mt-1.5 whitespace-pre-line text-sm text-ink/85">{active.description}</p>
+            </div>
+            <div>
+              <label className="label">Status</label>
+              <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
+                {statuses.map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="label">Note to client (optional)</label>
+              <textarea rows={3} className="input" value={adminNote} onChange={(e) => setAdminNote(e.target.value)} />
+            </div>
+            <button disabled={saving} onClick={handleSave} className="btn-primary w-full">{saving ? "Saving..." : "Save changes"}</button>
+          </div>
+        )}
+      </Modal>
+    </div>
+  );
+}
