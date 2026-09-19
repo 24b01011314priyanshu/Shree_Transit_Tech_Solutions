@@ -73,7 +73,7 @@ export default function Careers() {
         <form onSubmit={handleApply} className="space-y-4">
           <div>
             <label className="label">Full name</label>
-            <input required className="input" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+            <input type="tel" autoComplete="off" className="input" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </div>
           <div>
             <label className="label">Email</label>

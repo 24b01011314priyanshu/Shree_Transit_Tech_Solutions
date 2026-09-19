@@ -53,7 +53,7 @@ export default function Profile() {
           <label className="label">Full name</label>
           <div className="relative">
             <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-            <input className="input pl-10" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+            <input type="tel" autoComplete="off" className="input pl-10" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           </div>
         </div>
         <div>
