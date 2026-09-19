@@ -1,5 +1,5 @@
 
-# NovaTech — Full-Stack Technology Company Website & Portal
+# Shree Transit Teach Solutions
 
 A production-style full-stack web application for a technology company: a public marketing
 site, a customer portal (user dashboard + service requests), and an admin panel — all backed
