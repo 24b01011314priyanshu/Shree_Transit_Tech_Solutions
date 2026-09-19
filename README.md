@@ -1,3 +1,4 @@
+
 # NovaTech — Full-Stack Technology Company Website & Portal
 
 A production-style full-stack web application for a technology company: a public marketing
@@ -340,3 +341,4 @@ called out here rather than left as silent gaps:
   frontend's `VITE_API_URL` points at the right backend port.
 - **Migration fails to connect**: verify PostgreSQL is running and `DATABASE_URL` credentials are
   correct (`psql` or a GUI client like TablePlus/DBeaver can confirm connectivity).
+
