@@ -21,9 +21,22 @@ const statsRoutes = require("./routes/statsRoutes");
 const app = express();
 
 app.use(helmet({ crossOriginResourcePolicy: false }));
+const allowedOrigins = [
+  "https://shreetransit.in",
+  "https://www.shreetransit.in",
+];
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: function (origin, callback) {
+      // Allow requests without an Origin header
+      // (for example, some server-to-server requests)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
