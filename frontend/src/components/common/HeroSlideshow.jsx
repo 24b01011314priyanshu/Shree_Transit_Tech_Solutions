@@ -21,14 +21,14 @@ export default function HeroSlideshow({ interval = 4000 }) {
   }, [interval]);
 
   // left side se diagonal fade
-  const mask = "linear-gradient(110deg, transparent 0%, transparent 12%, #000 75%)";
+  const mask = "linear-gradient(110deg, transparent 0%, transparent 12%, #000 100%)";
 
   return (
     <div className="pointer-events-none absolute inset-0 hidden lg:block">
       {/* container-x = text jitna hi left/right margin */}
       <div className="container-x relative h-full">
         <div
-          className="absolute inset-y-0 right-5 w-[62%] "
+          className="absolute inset-y-0 right-5 w-[75%] "
           style={{ WebkitMaskImage: mask, maskImage: mask }}
         >
           <AnimatePresence>
