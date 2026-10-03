@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const images = Array.from({ length: 9 }, (_, i) => `/hero/${i + 1}.jpg`);
+const images = Array.from({ length: 9 }, (_, i) => `/hero/${i + 1}.png`);
 
 export default function HeroSlideshow({ interval = 4000 }) {
   const [index, setIndex] = useState(0);
