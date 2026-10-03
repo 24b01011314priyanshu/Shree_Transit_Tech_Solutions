@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import api from "../../api/axios";
 import Reveal from "../../components/common/Reveal";
 import CountUp from "../../components/common/CountUp";
+import HeroSlideshow from "../../components/common/HeroSlideshow";
 
 const icons = { Code2, Cloud, Brain, Smartphone, PenTool, Server };
 
@@ -46,7 +47,8 @@ export default function Home() {
     <div>
       {/* HERO */}
       <section className="relative overflow-hidden bg-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_0%,#eff6ff,transparent_50%)]" />
+        <div className="relative">
+  <HeroSlideshow />
         <div className="container-x relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2">
           <div>
             <Reveal type="slideRight">
@@ -67,37 +69,13 @@ export default function Home() {
                 </Link>
               </div>
               <div className="mt-10 flex items-center gap-6 text-sm text-muted">
-                <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> 120+ projects shipped</div>
-                <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> 98% client retention</div>
+                <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> 2+ projects shipped</div>
+                <div className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> 100% client retention</div>
               </div>
             </Reveal>
           </div>
 
-          <Reveal type="scaleIn" delay={0.1}>
-            <div className="relative mx-auto max-w-md">
-              <div className="animate-floaty rounded-2xl border border-line bg-white p-5 shadow-card">
-                <div className="mb-4 flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" />
-                </div>
-                <div className="space-y-2.5 font-mono text-xs">
-                  <p className="text-brand-600">const <span className="text-ink">product</span> = {"{"}</p>
-                  <p className="pl-4 text-muted">status: <span className="text-emerald-600">'shipping'</span>,</p>
-                  <p className="pl-4 text-muted">uptime: <span className="text-emerald-600">'99.98%'</span>,</p>
-                  <p className="pl-4 text-muted">team: <span className="text-brand-600">'NovaTech'</span></p>
-                  <p className="text-brand-600">{"}"}</p>
-                </div>
-              </div>
-              <div className="absolute -right-6 -top-6 flex h-24 w-24 -rotate-6 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white shadow-card animate-floaty" style={{ animationDelay: "1.5s" }}>
-                <Sparkles className="h-8 w-8" />
-              </div>
-              <div className="absolute -bottom-8 -left-6 rounded-xl border border-line bg-white px-4 py-3 shadow-card">
-                <p className="text-xs text-muted">Deployment</p>
-                <p className="text-sm font-semibold text-emerald-600">● Live</p>
-              </div>
-            </div>
-          </Reveal>
+          
         </div>
 
         {/* trusted by */}
@@ -119,7 +97,7 @@ export default function Home() {
       <section className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <Reveal type="slideRight">
-            <span className="eyebrow">About NovaTech</span>
+            <span className="eyebrow">About Shree Transit Tech Solutions</span>
             <h2 className="mt-3 text-3xl font-bold text-ink sm:text-4xl">
               A product studio for teams that need to move fast without breaking things
             </h2>
