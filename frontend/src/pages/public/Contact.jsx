@@ -74,7 +74,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-5">
-            <form onSubmit={handleSubmit} className="card space-y-8">
+            <form onSubmit={handleSubmit} className="card space-y-16">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label">Name</label>
