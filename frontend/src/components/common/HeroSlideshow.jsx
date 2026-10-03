@@ -20,26 +20,31 @@ export default function HeroSlideshow({ interval = 4000 }) {
     return () => clearInterval(t);
   }, [interval]);
 
-  // left side se diagonal fade: text ke paas image gayab, beech ke baad clear
-  const mask = "linear-gradient(110deg, transparent 0%, transparent 10%, #000 55%)";
+  // left side se diagonal fade
+  const mask = "linear-gradient(110deg, transparent 0%, transparent 12%, #000 75%)";
 
   return (
-    <div
-      className="absolute inset-y-0 right-0 hidden w-1/2 lg:block"
-      style={{ WebkitMaskImage: mask, maskImage: mask }}
-    >
-      <AnimatePresence>
-        <motion.img
-          key={index}
-          src={images[index]}
-          alt=""
-          initial={{ opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2 }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </AnimatePresence>
+    <div className="pointer-events-none absolute inset-0 hidden lg:block">
+      {/* container-x = text jitna hi left/right margin */}
+      <div className="container-x relative h-full">
+        <div
+          className="absolute inset-y-0 right-5 w-[62%] sm:right-16"
+          style={{ WebkitMaskImage: mask, maskImage: mask }}
+        >
+          <AnimatePresence>
+            <motion.img
+              key={index}
+              src={images[index]}
+              alt=""
+              initial={{ opacity: 0, scale: 1.06 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2 }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </AnimatePresence>
+        </div>
+      </div>
     </div>
   );
 }
