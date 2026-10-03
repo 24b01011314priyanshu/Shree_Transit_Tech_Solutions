@@ -8,9 +8,8 @@ import { useToast } from "../../context/ToastContext";
 const initial = { name: "", email: "", phone: "", subject: "", message: "" };
 
 // Yahan apna poora office address likho (jitna exact, utna sahi map pin)
-const officeAddress = "E-612A,E-Block, Pratap Vihar, Sector-11, Ghaziabad, Uttar Pradesh, India,201009 ";
-const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`;
 
+const mapSrc = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2205.576738795048!2d77.41067424070465!3d28.655671027131486!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cf10012f4b363%3A0xa54ace134d1f1abf!2sShree%20Transit%20Tech%20Solutions!5e0!3m2!1sen!2sin!4v1791066213784!5m2!1sen!2sin";
 export default function Contact() {
   const [form, setForm] = useState(initial);
   const [loading, setLoading] = useState(false);
