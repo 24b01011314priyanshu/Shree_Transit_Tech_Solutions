@@ -49,14 +49,14 @@ export default function Contact() {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Phone className="h-5 w-5" /></span>
                 <div>
                   <p className="text-sm font-semibold text-ink">Phone</p>
-                  <p className="text-sm text-muted">+1 (555) 010-0199</p>
+                  <p className="text-sm text-muted">+91 9718354801</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><MapPin className="h-5 w-5" /></span>
                 <div>
                   <p className="text-sm font-semibold text-ink">Office</p>
-                  <p className="text-sm text-muted">Remote-first, with hubs in NYC and Bengaluru</p>
+                  <p className="text-sm text-muted">Remote-first, with hub in Ghaziabad</p>
                 </div>
               </div>
             </div>
