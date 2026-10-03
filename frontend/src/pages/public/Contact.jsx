@@ -7,6 +7,10 @@ import { useToast } from "../../context/ToastContext";
 
 const initial = { name: "", email: "", phone: "", subject: "", message: "" };
 
+// Yahan apna poora office address likho (jitna exact, utna sahi map pin)
+const officeAddress = "E-612A,E-Block, Pratap Vihar, Sector-11, Ghaziabad, Uttar Pradesh, India,201009 ";
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`;
+
 export default function Contact() {
   const [form, setForm] = useState(initial);
   const [loading, setLoading] = useState(false);
@@ -29,9 +33,9 @@ export default function Contact() {
   return (
     <div>
       <PageHeader eyebrow="Contact" title="Let's talk about your project" description="Tell us a bit about what you're building and we'll follow up within one business day." />
-      <section className="section-y">
-        <div className="container-x grid gap-12 lg:grid-cols-5">
-          <Reveal type="slideRight" className="lg:col-span-2">
+      <section className="pb-16 pt-10 sm:pb-24 sm:pt-12">
+        <div className="container-x grid gap-12 lg:grid-cols-12">
+          <Reveal type="slideRight" className="lg:col-span-7 lg:-mt-2">
             <h2 className="text-xl font-bold text-ink">Get in touch</h2>
             <div className="mt-6 space-y-5">
               <div className="flex items-start gap-3">
@@ -56,9 +60,21 @@ export default function Contact() {
                 </div>
               </div>
             </div>
+
+            {/* MAP */}
+            <div className="mt-8 overflow-hidden rounded-2xl border border-line shadow-soft">
+              <iframe
+                title="Our location"
+                src={mapSrc}
+                className="h-72 w-full"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-3">
+          <Reveal delay={0.1} className="lg:col-span-5">
             <form onSubmit={handleSubmit} className="card space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
