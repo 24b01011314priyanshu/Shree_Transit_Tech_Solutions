@@ -8,16 +8,19 @@ export default function HeroSlideshow({ interval = 4000 }) {
 
   // saari images pehle se load kar lo taaki flicker na ho
   useEffect(() => {
-    images.forEach((src) => { const img = new Image(); img.src = src; });
+    images.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
   }, []);
 
-  // har 4 second mein next image, aur 9 ke baad wapas 1 (loop)
+  // har 4 second mein next image, 9 ke baad wapas 1 (loop)
   useEffect(() => {
     const t = setInterval(() => setIndex((i) => (i + 1) % images.length), interval);
     return () => clearInterval(t);
   }, [interval]);
 
-  // left side se diagonal fade: text ke paas image gayab, beech ke baad poori clear
+  // left side se diagonal fade: text ke paas image gayab, beech ke baad clear
   const mask = "linear-gradient(110deg, transparent 0%, transparent 10%, #000 55%)";
 
   return (
