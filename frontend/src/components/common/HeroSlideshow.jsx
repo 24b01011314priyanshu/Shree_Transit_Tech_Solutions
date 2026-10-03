@@ -28,7 +28,7 @@ export default function HeroSlideshow({ interval = 4000 }) {
       {/* container-x = text jitna hi left/right margin */}
       <div className="container-x relative h-full">
         <div
-          className="absolute inset-y-0 right-5 w-[62%] sm:right-16"
+          className="absolute inset-y-0 right-5 w-[62%] sm:right-12"
           style={{ WebkitMaskImage: mask, maskImage: mask }}
         >
           <AnimatePresence>
