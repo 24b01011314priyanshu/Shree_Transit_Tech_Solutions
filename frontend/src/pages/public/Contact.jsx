@@ -34,7 +34,7 @@ export default function Contact() {
       <PageHeader eyebrow="Contact" title="Let's talk about your project" description="Tell us a bit about what you're building and we'll follow up within one business day." />
       <section className="pb-16 pt-10 sm:pb-24 sm:pt-12">
         <div className="container-x grid gap-12 lg:grid-cols-12">
-          <Reveal type="slideRight" className="lg:col-span-7 lg:-mt-2">
+         <Reveal type="slideRight" className="lg:col-span-7 lg:-mt-2 lg:flex lg:flex-col">
             <h2 className="text-xl font-bold text-ink">Get in touch</h2>
             <div className="mt-6 space-y-5">
               <div className="flex items-start gap-3">
@@ -60,17 +60,17 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* MAP */}
-            <div className="mt-8 overflow-hidden rounded-2xl border border-line shadow-soft">
-              <iframe
-                title="Our location"
-                src={mapSrc}
-                className="h-72 w-full"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
+           {/* MAP */}
+<div className="relative mt-8 h-72 overflow-hidden rounded-2xl border border-line shadow-soft lg:h-auto lg:min-h-[180px] lg:flex-1">
+  <iframe
+    title="Our location"
+    src={mapSrc}
+    className="absolute inset-0 h-full w-full"
+    loading="lazy"
+    referrerPolicy="no-referrer-when-downgrade"
+    allowFullScreen
+  />
+</div>
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-5">
