@@ -34,14 +34,14 @@ export default function HeroSlideshow({ interval = 4000 }) {
 
   // laptop par left side se diagonal fade, phone par koi mask nahi
   const mask = isDesktop
-    ? "linear-gradient(110deg, transparent 0%, transparent 12%, #000 60%)"
+    ? "linear-gradient(140deg, transparent 0%, transparent 22%, #000 75%)"
     : "none";
 
   return (
     <div className="pointer-events-none absolute inset-0">
       <div className="container-x relative h-full">
         <div
-          className="absolute inset-y-0 right-0 w-full lg:w-[62%]"
+          className="absolute inset-y-0 right-0 w-full lg:w-[75%]"
           style={{ WebkitMaskImage: mask, maskImage: mask }}
         >
           <AnimatePresence>
