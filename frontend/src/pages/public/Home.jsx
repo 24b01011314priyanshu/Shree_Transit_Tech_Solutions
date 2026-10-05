@@ -245,7 +245,7 @@ export default function Home() {
         </div>
       </section>
 
-      /* {/* TESTIMONIALS */}
+      {/* {/* TESTIMONIALS */}
       <section className="section-y bg-section">
         <div className="container-x">
           <Reveal className="mx-auto max-w-2xl text-center">
@@ -270,7 +270,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section> */
+      </section> */}
 
       {/* CTA */}
       <section className="section-y">
