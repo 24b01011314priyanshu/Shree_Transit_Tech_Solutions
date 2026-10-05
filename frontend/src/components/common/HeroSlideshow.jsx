@@ -6,6 +6,18 @@ const images = Array.from({ length: 9 }, (_, i) => `/hero/${i + 1}.png`);
 export default function HeroSlideshow({ interval = 4000 }) {
   const [index, setIndex] = useState(0);
 
+  // screen bada hai (laptop) ya chhota (phone)
+  const [isDesktop, setIsDesktop] = useState(
+    typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   // saari images pehle se load kar lo taaki flicker na ho
   useEffect(() => {
     images.forEach((src) => {
@@ -20,15 +32,16 @@ export default function HeroSlideshow({ interval = 4000 }) {
     return () => clearInterval(t);
   }, [interval]);
 
-  // left side se diagonal fade
-  const mask = "linear-gradient(110deg, transparent 0%, transparent 12%, #000 100%)";
+  // laptop par left side se diagonal fade, phone par koi mask nahi
+  const mask = isDesktop
+    ? "linear-gradient(110deg, transparent 0%, transparent 12%, #000 60%)"
+    : "none";
 
   return (
-    <div className="pointer-events-none absolute inset-0 hidden lg:block">
-      {/* container-x = text jitna hi left/right margin */}
+    <div className="pointer-events-none absolute inset-0">
       <div className="container-x relative h-full">
         <div
-          className="absolute inset-y-0 right-5 w-[75%] "
+          className="absolute inset-y-0 right-0 w-full lg:w-[62%]"
           style={{ WebkitMaskImage: mask, maskImage: mask }}
         >
           <AnimatePresence>
@@ -43,6 +56,9 @@ export default function HeroSlideshow({ interval = 4000 }) {
               className="absolute inset-0 h-full w-full object-cover"
             />
           </AnimatePresence>
+
+          {/* sirf phone par: white parda taaki text saaf dikhe */}
+          <div className="absolute inset-0 bg-white/70 lg:hidden" />
         </div>
       </div>
     </div>
