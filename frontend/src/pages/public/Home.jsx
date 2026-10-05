@@ -100,9 +100,8 @@ export default function Home() {
               A product studio for teams that need to move fast without breaking things
             </h2>
             <p className="mt-5 leading-relaxed text-muted">
-              We're a team of engineers, designers and cloud architects who partner with startups and
-              growing companies to build software that actually holds up in production. No templated
-              builds, no black-box hand-offs — just a small senior team embedded with yours.
+              We're a team of engineers, designers and DBAs' who partner with startups and
+              growing companies to build software and provide transit solutions that actually holds up in production transportations. 
             </p>
             <ul className="mt-6 space-y-3">
               {["Full-stack teams available from week one", "Transparent, fixed-scope pricing", "Infrastructure built for real scale"].map((item) => (
@@ -118,9 +117,9 @@ export default function Home() {
           <Reveal type="slideLeft" delay={0.1}>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Projects delivered", value: 120, suffix: "+" },
-                { label: "Client retention", value: 98, suffix: "%" },
-                { label: "Engineers on team", value: 24, suffix: "" },
+                { label: "Projects delivered", value: 2, suffix: "+" },
+                { label: "Client retention", value: 100, suffix: "%" },
+                { label: "Engineers on team", value: 5, suffix: "" },
                 { label: "Avg. uptime", value: 99, suffix: ".9%" },
               ].map((s) => (
                 <div key={s.label} className="card text-center">
