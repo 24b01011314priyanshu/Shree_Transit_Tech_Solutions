@@ -27,12 +27,12 @@ const process = [
 ];
 
 const testimonials = [
-  { name: "Priya Sharma", role: "COO, Fintech SaaS", quote: "NovaTech rebuilt our monitoring dashboard in eight weeks and it has not gone down since launch." },
+  { name: "Priya Sharma", role: "COO, Fintech SaaS", quote: "Shree Transit Tech Solutions rebuilt our monitoring dashboard in eight weeks and it has not gone down since launch." },
   { name: "David Chen", role: "Founder, Retail Co.", quote: "Our checkout conversion went up over 30% after the redesign. The team communicated clearly at every step." },
   { name: "Amara Okafor", role: "Head of Ops, Logistics", quote: "The AI support system paid for itself within the first quarter. Genuinely useful engineering, not hype." },
 ];
 
-const techStack = ["FIDS", "Node.js", "PostgreSQL", "AWS", "Docker", "TypeScript", "Next.js", "Tailwind CSS"];
+const techStack = ["FIDS", "Node.js", "PostgreSQL", "AMC", "SITC", "TypeScript", "Next.js", "React.js"];
 
 export default function Home() {
   const [services, setServices] = useState([]);
@@ -52,14 +52,11 @@ export default function Home() {
         <div className="container-x relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2">
           <div>
             <Reveal type="slideRight">
-              <span className="eyebrow">WEB · Mobile · Cloud · AI</span>
+              <span className="eyebrow">WEB · AMC · FIDS · SYSTEM INTEGERATION · SITC</span>
               <h1 className="mt-4 text-4xl font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                Building Digital Products That Move Businesses Forward
+                Building Digital Products That Move Businesses and transit very smooth and easy.
               </h1>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-                <b>Shree Transit Tech Solutions</b> partners with founders and product teams to design, build and scale software —
-                from the first prototype to systems handling millions of requests.
-              </p>
+              
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link to="/contact" className="btn-primary">
                   Start a project <ArrowRight className="h-4 w-4" />
