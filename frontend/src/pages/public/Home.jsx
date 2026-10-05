@@ -32,7 +32,7 @@ const testimonials = [
   { name: "Amara Okafor", role: "Head of Ops, Logistics", quote: "The AI support system paid for itself within the first quarter. Genuinely useful engineering, not hype." },
 ];
 
-const techStack = ["FIDS", "Node.js", "PostgreSQL", "AMC", "SITC", "TypeScript", "Next.js", "React.js"];
+const techStack = ["FIDS", "Node.js", "PostgreSQL", "AMC", "SITC", "Next.js", "React.js"];
 
 export default function Home() {
   const [services, setServices] = useState([]);
