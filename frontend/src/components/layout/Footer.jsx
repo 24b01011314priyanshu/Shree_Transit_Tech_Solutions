@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Twitter, Linkedin, Mail } from "lucide-react";
 import Logo from "./Logo";
 import { useState } from "react";
 import { useToast } from "../../context/ToastContext";
@@ -21,11 +21,11 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            We design and build web, mobile, cloud and AI products for growing businesses — from first prototype to
+            We design and build web products airport SITC services for growing businesses and smooth transit from first prototype to
             production scale.
           </p>
           <div className="mt-5 flex items-center gap-3">
-            {[Twitter, Linkedin, Github, Mail].map((Icon, i) => (
+            {[Twitter, Linkedin, Mail].map((Icon, i) => (
               <a
                 key={i}
                 href="#"
@@ -67,7 +67,7 @@ export default function Footer() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
+              placeholder="shreedixit2018@gmail.com"
               className="input"
             />
             <button className="btn-primary shrink-0 px-4">Join</button>
@@ -77,7 +77,7 @@ export default function Footer() {
 
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} NovaTech. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Shree Transit Tech Solutions. All rights reserved.</p>
           <p>Built with React, Node.js & PostgreSQL.</p>
         </div>
       </div>
