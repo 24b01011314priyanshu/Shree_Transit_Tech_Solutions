@@ -58,7 +58,7 @@ export default function Home() {
               </h1>
               
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/contact" className="btn-primary">
+              <Link to="/contact" className="btn-primary">
                   Start a project <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link to="/projects" className="btn-secondary">
