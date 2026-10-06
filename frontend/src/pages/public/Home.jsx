@@ -136,6 +136,19 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
+      <Link to={`/services/${s.slug}`} className="card group relative block h-full overflow-hidden">
+  <CardSlideshow start={i} />
+  <div className="relative z-10">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+      <Icon className="h-6 w-6" />
+    </div>
+    <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
+    <p className="mt-2 text-sm leading-relaxed text-muted">{s.shortDescription}</p>
+    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
+      Learn more <ChevronRight className="h-3.5 w-3.5" />
+    </span>
+  </div>
+</Link>
       <section className="section-y bg-section">
         <div className="container-x">
           <Reveal className="mx-auto max-w-2xl text-center">
