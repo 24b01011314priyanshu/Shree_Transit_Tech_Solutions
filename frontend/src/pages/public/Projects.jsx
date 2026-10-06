@@ -6,6 +6,9 @@ import PageHeader from "./PageHeader";
 import Reveal from "../../components/common/Reveal";
 import PageLoader from "../../components/common/PageLoader";
 import EmptyState from "../../components/ui/EmptyState";
+import { toImageUrl } from "../../utils/imageUrl";
+
+const hasLogo = (p) => p.image && !p.image.includes("placeholder");
 
 export default function Projects() {
   const [projects, setProjects] = useState([]);
@@ -49,7 +52,18 @@ export default function Projects() {
               {filtered.map((p, i) => (
                 <Reveal key={p.id} delay={i * 0.06}>
                   <Link to={`/projects/${p.slug}`} className="card block h-full overflow-hidden !p-0">
-                    <div className="flex h-44 items-center justify-center bg-gradient-to-br from-brand-500 to-indigo-600 text-white">
+                    <div className="flex h-44 flex-col items-center justify-center gap-3 bg-gradient-to-br from-brand-500 to-indigo-600 px-6 text-white">
+                      {hasLogo(p) && (
+                        <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white p-3 shadow-md">
+                          <img
+                            src={toImageUrl(p.image)}
+                            alt={p.client || p.title}
+                            className="max-h-full max-w-full object-contain"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
+                        </div>
+                      )}
                       <span className="text-sm font-semibold uppercase tracking-widest opacity-80">{p.category}</span>
                     </div>
                     <div className="p-6">
