@@ -33,14 +33,19 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-section px-4 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-md rounded-2xl border border-line bg-white p-8 shadow-card"
-      >
-        <div className="mb-6 flex justify-center">
+    <div
+    className="relative flex min-h-screen items-center justify-center bg-cover bg-center px-4 py-12"
+    style={{ backgroundImage: "url('/hero/1.png')" }}
+  >
+    <div className="absolute inset-0 bg-white/50 backdrop-blur-[2px]" />
+
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      className="relative w-full max-w-md rounded-2xl border border-line bg-white/95 p-8 shadow-card"
+    >
+      <div className="mb-6 flex justify-center">
           <Logo />
         </div>
         <h1 className="text-center text-2xl font-bold text-ink">Welcome back</h1>
