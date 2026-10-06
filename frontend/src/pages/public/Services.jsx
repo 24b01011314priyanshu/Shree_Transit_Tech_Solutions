@@ -49,7 +49,7 @@ export default function Services() {
     <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
     <p className="mt-2 text-sm leading-relaxed text-muted">{s.shortDescription}</p>
     {s.startingPrice && (
-      <p className="mt-3 text-sm font-semibold text-ink">From ${s.startingPrice.toLocaleString()}</p>
+      <p className="mt-3 text-sm font-semibold text-ink">From ₹{s.startingPrice.toLocaleString()}</p>
     )}
     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
       Learn more <ChevronRight className="h-3.5 w-3.5" />
