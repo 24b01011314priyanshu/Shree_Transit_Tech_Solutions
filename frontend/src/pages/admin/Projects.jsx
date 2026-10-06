@@ -6,8 +6,9 @@ import Modal from "../../components/ui/Modal";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import EmptyState from "../../components/ui/EmptyState";
 import PageLoader from "../../components/common/PageLoader";
+import ImageUpload from "../../components/ui/ImageUpload";
 
-const emptyForm = { title: "", description: "", category: "", technologiesText: "", client: "", projectUrl: "", featured: false };
+const emptyForm = { title: "", description: "", category: "", technologiesText: "", client: "", projectUrl: "", image: "", featured: false };
 
 export default function AdminProjects() {
   const [projects, setProjects] = useState([]);
@@ -39,6 +40,7 @@ export default function AdminProjects() {
       technologiesText: p.technologies.join(", "),
       client: p.client || "",
       projectUrl: p.projectUrl || "",
+      image: p.image && !p.image.includes("placeholder") ? p.image : "",
       featured: p.featured,
     });
     setModalOpen(true);
@@ -54,6 +56,7 @@ export default function AdminProjects() {
       technologies: form.technologiesText.split(",").map((t) => t.trim()).filter(Boolean),
       client: form.client,
       projectUrl: form.projectUrl,
+      image: form.image || (editing ? "" : undefined),
       featured: form.featured,
     };
     try {
@@ -168,6 +171,9 @@ export default function AdminProjects() {
             <label className="label">Project URL (optional)</label>
             <input className="input" value={form.projectUrl} onChange={(e) => setForm({ ...form, projectUrl: e.target.value })} />
           </div>
+
+          <ImageUpload value={form.image} onChange={(url) => setForm({ ...form, image: url })} />
+
           <label className="flex items-center gap-2 text-sm text-ink">
             <input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })} />
             Feature this project on the homepage
