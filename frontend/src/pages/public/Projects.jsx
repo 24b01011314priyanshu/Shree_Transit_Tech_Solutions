@@ -52,20 +52,20 @@ export default function Projects() {
               {filtered.map((p, i) => (
                 <Reveal key={p.id} delay={i * 0.06}>
                   <Link to={`/projects/${p.slug}`} className="card block h-full overflow-hidden !p-0">
-                    <div className="flex h-44 flex-col items-center justify-center gap-3 bg-gradient-to-br from-brand-500 to-indigo-600 px-6 text-white">
-                      {hasLogo(p) && (
-                        <div className="flex h-20 w-44 items-center justify-center rounded-xl bg-white p-3 shadow-md">
-                          <img
-                            src={toImageUrl(p.image)}
-                            alt={p.client || p.title}
-                            className="max-h-full max-w-full object-contain"
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                          />
-                        </div>
-                      )}
-                      <span className="text-sm font-semibold uppercase tracking-widest opacity-80">{p.category}</span>
-                    </div>
+                   <div className="flex h-60 flex-col items-center justify-center gap-4 bg-gradient-to-br from-brand-500 to-indigo-600 px-6 text-white">
+  {hasLogo(p) && (
+    <div className="flex h-36 w-72 max-w-full items-center justify-center rounded-2xl bg-white p-2 shadow-md">
+      <img
+        src={toImageUrl(p.image)}
+        alt={p.client || p.title}
+        className="max-h-full max-w-full object-contain"
+        loading="lazy"
+        referrerPolicy="no-referrer"
+      />
+    </div>
+  )}
+  <span className="text-sm font-semibold uppercase tracking-widest opacity-80">{p.category}</span>
+</div>
                     <div className="p-6">
                       <h3 className="text-lg font-semibold text-ink">{p.title}</h3>
                       <p className="mt-2 line-clamp-2 text-sm text-muted">{p.description}</p>
