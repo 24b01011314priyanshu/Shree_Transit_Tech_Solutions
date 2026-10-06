@@ -41,7 +41,7 @@ export default function Contact() {
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Mail className="h-5 w-5" /></span>
                 <div>
                   <p className="text-sm font-semibold text-ink">Email</p>
-                  <p className="text-sm text-muted">hello@novatech.dev</p>
+                  <p className="text-sm text-muted">shreedixit2018@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
