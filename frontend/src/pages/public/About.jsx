@@ -37,9 +37,9 @@ export default function About() {
           </Reveal>
           <Reveal type="slideLeft" delay={0.1} className="grid grid-cols-2 gap-4">
             {[
-              { label: "Founded", value: 2019, suffix: "" },
-              { label: "Team members", value: 24, suffix: "+" },
-              { label: "Countries served", value: 14, suffix: "" },
+              { label: "Founded", value: 2026, suffix: "" },
+              { label: "Team members", value: 6, suffix: "+" },
+              // { label: "Countries served", value:2 , suffix: "" },
               { label: "Avg. project rating", value: 4, suffix: ".9/5" },
             ].map((s) => (
               <div key={s.label} className="card text-center">
