@@ -45,7 +45,7 @@ export default function Register() {
       className="relative w-full max-w-md rounded-2xl border border-line bg-white/95 p-8 shadow-card"
     >
       <div className="mb-6 flex justify-center">
-        <Logo />
+        <Logo/>
       </div>
       <h1 className="text-center text-2xl font-bold text-ink">Create your account</h1>
       ...baaki sab waisa hi...
