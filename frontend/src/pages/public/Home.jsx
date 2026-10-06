@@ -9,6 +9,7 @@ import api from "../../api/axios";
 import Reveal from "../../components/common/Reveal";
 import CountUp from "../../components/common/CountUp";
 import HeroSlideshow from "../../components/common/HeroSlideshow";
+import CardSlideshow from "../../components/common/CardSlideshow";
 
 const icons = { Code2, Cloud, Brain, Smartphone, PenTool, Server };
 
