@@ -6,6 +6,7 @@ import PageHeader from "./PageHeader";
 import Reveal from "../../components/common/Reveal";
 import PageLoader from "../../components/common/PageLoader";
 import EmptyState from "../../components/ui/EmptyState";
+import CardSlideshow from "../../components/common/CardSlideshow";
 
 const icons = { Code2, Cloud, Brain, Smartphone, PenTool, Server };
 
@@ -39,19 +40,22 @@ export default function Services() {
                 const Icon = icons[s.icon] || Sparkles;
                 return (
                   <Reveal key={s.id} delay={i * 0.05}>
-                    <Link to={`/services/${s.slug}`} className="card block h-full">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                        <Icon className="h-6 w-6" />
-                      </div>
-                      <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{s.shortDescription}</p>
-                      {s.startingPrice && (
-                        <p className="mt-3 text-sm font-semibold text-ink">From ${s.startingPrice.toLocaleString()}</p>
-                      )}
-                      <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
-                        Learn more <ChevronRight className="h-3.5 w-3.5" />
-                      </span>
-                    </Link>
+                    <Link to={`/services/${s.slug}`} className="card group relative block h-full overflow-hidden">
+  <CardSlideshow start={i} />
+  <div className="relative z-10">
+    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+      <Icon className="h-6 w-6" />
+    </div>
+    <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
+    <p className="mt-2 text-sm leading-relaxed text-muted">{s.shortDescription}</p>
+    {s.startingPrice && (
+      <p className="mt-3 text-sm font-semibold text-ink">From ${s.startingPrice.toLocaleString()}</p>
+    )}
+    <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
+      Learn more <ChevronRight className="h-3.5 w-3.5" />
+    </span>
+  </div>
+</Link>
                   </Reveal>
                 );
               })}
