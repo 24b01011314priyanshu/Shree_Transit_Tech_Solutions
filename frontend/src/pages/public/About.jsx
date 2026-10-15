@@ -25,7 +25,7 @@ export default function About() {
             <span className="eyebrow">Our story</span>
             <h2 className="mt-3 text-3xl font-bold text-ink">Founded by engineers, still run by engineers</h2>
             <p className="mt-5 leading-relaxed text-muted">
-              NovaTech started as a small team of engineers who were frustrated by agencies that handed off
+              Shree Transit Tech Solutions started as a small team of engineers who were frustrated by agencies that handed off
               unmaintainable code and disappeared after launch. We built the studio we wished existed: senior
               engineers who stay accountable for what they ship, with transparent scope and pricing from day one.
             </p>
