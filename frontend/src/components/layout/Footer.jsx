@@ -78,7 +78,7 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p>© {new Date().getFullYear()} Shree Transit Tech Solutions. All rights reserved.</p>
-          <p>Built with React, Node.js & PostgreSQL.</p>
+          {/* <p>Built with React, Node.js & PostgreSQL.</p> */}
         </div>
       </div>
     </footer>
