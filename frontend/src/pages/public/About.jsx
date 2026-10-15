@@ -16,7 +16,7 @@ export default function About() {
       <PageHeader
         eyebrow="About us"
         title="We build the software behind growing businesses"
-        description="NovaTech is a product engineering studio. We partner with founders and product teams from first prototype to production scale."
+        description="Shree Transit Tech Solutions is a product engineering studio. We partner with founders and product teams from first prototype to production scale."
       />
 
       <section className="section-y">
@@ -25,9 +25,9 @@ export default function About() {
             <span className="eyebrow">Our story</span>
             <h2 className="mt-3 text-3xl font-bold text-ink">Founded by engineers, still run by engineers</h2>
             <p className="mt-5 leading-relaxed text-muted">
-              Shree Transit Tech Solutions started as a small team of engineers who were frustrated by agencies that handed off
-              unmaintainable code and disappeared after launch. We built the studio we wished existed: senior
-              engineers who stay accountable for what they ship, with transparent scope and pricing from day one.
+              Shree Transit Tech Solutions is a technology services company focused on airport and transit-related technical solutions. We provide practical support across installation, testing, commissioning, maintenance, integration and troubleshooting.
+
+Our objective is to deliver dependable technical service and support throughout the lifecycle of critical systems.
             </p>
             <p className="mt-4 leading-relaxed text-muted">
               Today we work with startups and established companies across fintech, logistics, retail and
