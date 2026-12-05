@@ -18,7 +18,7 @@ export default function Dashboard() {
 
   const stats = {
     total: requests.length,
-    active: requests.filter((r) => r.status === "PENDING" || r.status === "IN_PROGRESS").length,
+    active: requests.filter((r) => ["PENDING", "IN_PROGRESS", "AWAITING_CONFIRMATION"].includes(r.status)).length,
     completed: requests.filter((r) => r.status === "COMPLETED").length,
   };
 

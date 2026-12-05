@@ -6,7 +6,7 @@ import Badge from "../../components/ui/Badge";
 import EmptyState from "../../components/ui/EmptyState";
 import PageLoader from "../../components/common/PageLoader";
 
-const statuses = ["ALL", "PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"];
+const statuses = ["ALL", "PENDING", "IN_PROGRESS", "AWAITING_CONFIRMATION", "COMPLETED", "CANCELLED"];
 
 export default function Requests() {
   const [requests, setRequests] = useState([]);
@@ -37,7 +37,7 @@ export default function Requests() {
               filter === s ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink hover:border-brand-500"
             }`}
           >
-            {s.replace("_", " ")}
+            {s.replaceAll("_", " ")}
           </button>
         ))}
       </div>
@@ -68,7 +68,8 @@ export default function Requests() {
                   </td>
                   <td className="px-6 py-3.5 text-muted">{r.service?.title}</td>
                   <td className="px-6 py-3.5 text-muted">{r.budget.replaceAll("_", " ")}</td>
-                  <td className="px-6 py-3.5"><Badge status={r.status}>{r.status.replace("_", " ")}</Badge></td>
+                  <td className="px-6 py-3.5"><Badge status={r.status}>{r.status.replaceAll("_", " ")}</Badge>
+                    {r.status === "AWAITING_CONFIRMATION" && <span className="ml-2 text-xs font-semibold text-violet-700">Action needed</span>}</td>
                   <td className="px-6 py-3.5 text-muted">{new Date(r.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}

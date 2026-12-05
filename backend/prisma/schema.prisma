@@ -16,6 +16,7 @@ enum Role {
 enum RequestStatus {
   PENDING
   IN_PROGRESS
+  AWAITING_CONFIRMATION
   COMPLETED
   CANCELLED
 }
@@ -86,8 +87,26 @@ model ServiceRequest {
   service   Service @relation(fields: [serviceId], references: [id])
   serviceId String
 
+  updates RequestUpdate[]
+
   @@index([userId])
   @@index([status])
+}
+
+// Har status change / note ka record (timeline ke liye)
+model RequestUpdate {
+  id         String         @id @default(cuid())
+  fromStatus RequestStatus?
+  toStatus   RequestStatus
+  note       String?
+  actorRole  Role
+  actorName  String
+  createdAt  DateTime       @default(now())
+
+  request   ServiceRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  requestId String
+
+  @@index([requestId])
 }
 
 model Project {

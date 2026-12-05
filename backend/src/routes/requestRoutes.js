@@ -4,6 +4,9 @@ const {
   getRequestById,
   createRequest,
   updateRequestStatus,
+  confirmComplete,
+  reopenRequest,
+  cancelRequest,
 } = require("../controllers/requestController");
 const { protect, adminOnly } = require("../middleware/auth");
 
@@ -13,5 +16,10 @@ router.get("/", protect, getRequests);
 router.get("/:id", protect, getRequestById);
 router.post("/", protect, createRequest);
 router.patch("/:id", protect, adminOnly, updateRequestStatus);
+
+// User-controlled actions (owner check controller ke andar hai)
+router.post("/:id/confirm", protect, confirmComplete);
+router.post("/:id/reopen", protect, reopenRequest);
+router.post("/:id/cancel", protect, cancelRequest);
 
 module.exports = router;

@@ -5,10 +5,12 @@ import { useToast } from "../../context/ToastContext";
 import Badge from "../../components/ui/Badge";
 import Modal from "../../components/ui/Modal";
 import EmptyState from "../../components/ui/EmptyState";
+import Timeline from "../../components/ui/Timeline";
 import PageLoader from "../../components/common/PageLoader";
 
-const statuses = ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"];
-const filterOptions = ["ALL", ...statuses];
+// Admin sirf yahan tak ja sakta hai. COMPLETED / CANCELLED sirf user karega.
+const statuses = ["PENDING", "IN_PROGRESS", "AWAITING_CONFIRMATION"];
+const filterOptions = ["ALL", ...statuses, "COMPLETED", "CANCELLED"];
 
 export default function AdminRequests() {
   const [requests, setRequests] = useState([]);
@@ -28,7 +30,8 @@ export default function AdminRequests() {
   function openRequest(r) {
     setActive(r);
     setStatus(r.status);
-    setAdminNote(r.adminNote || "");
+    setAdminNote(""); // naya note = naya timeline entry
+    api.get(`/requests/${r.id}`).then((res) => setActive(res.data.request));
   }
 
   async function handleSave() {
@@ -62,7 +65,7 @@ export default function AdminRequests() {
               filter === s ? "border-brand-500 bg-brand-500 text-white" : "border-line bg-white text-ink hover:border-brand-500"
             }`}
           >
-            {s.replace("_", " ")}
+            {s.replaceAll("_", " ")}
           </button>
         ))}
       </div>
@@ -87,7 +90,7 @@ export default function AdminRequests() {
                   <td className="px-6 py-3.5 font-medium text-ink">{r.title}</td>
                   <td className="px-6 py-3.5 text-muted">{r.user?.name}</td>
                   <td className="px-6 py-3.5 text-muted">{r.service?.title}</td>
-                  <td className="px-6 py-3.5"><Badge status={r.status}>{r.status.replace("_", " ")}</Badge></td>
+                  <td className="px-6 py-3.5"><Badge status={r.status}>{r.status.replaceAll("_", " ")}</Badge></td>
                   <td className="px-6 py-3.5 text-muted">{new Date(r.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}
@@ -109,17 +112,32 @@ export default function AdminRequests() {
               <p className="text-xs font-semibold uppercase text-muted">Description</p>
               <p className="mt-1.5 whitespace-pre-line text-sm text-ink/85">{active.description}</p>
             </div>
+            {["COMPLETED", "CANCELLED"].includes(active.status) ? (
+              <p className="rounded-xl border border-line bg-section p-3 text-sm text-muted">
+                This request was closed by the client ({active.status.toLowerCase()}). No further changes allowed.
+              </p>
+            ) : (
+              <>
+                <div>
+                  <label className="label">Status</label>
+                  <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
+                    {statuses.map((s) => <option key={s} value={s}>{s.replaceAll("_", " ")}</option>)}
+                  </select>
+                  {status === "AWAITING_CONFIRMATION" && (
+                    <p className="mt-1.5 text-xs text-muted">The client will be asked to confirm. Only they can close the request.</p>
+                  )}
+                </div>
+                <div>
+                  <label className="label">Update / note to client</label>
+                  <textarea rows={3} className="input" value={adminNote} onChange={(e) => setAdminNote(e.target.value)} />
+                </div>
+                <button disabled={saving} onClick={handleSave} className="btn-primary w-full">{saving ? "Saving..." : "Save update"}</button>
+              </>
+            )}
             <div>
-              <label className="label">Status</label>
-              <select className="input" value={status} onChange={(e) => setStatus(e.target.value)}>
-                {statuses.map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}
-              </select>
+              <p className="mb-3 text-xs font-semibold uppercase text-muted">Timeline</p>
+              <Timeline updates={active.updates} />
             </div>
-            <div>
-              <label className="label">Note to client (optional)</label>
-              <textarea rows={3} className="input" value={adminNote} onChange={(e) => setAdminNote(e.target.value)} />
-            </div>
-            <button disabled={saving} onClick={handleSave} className="btn-primary w-full">{saving ? "Saving..." : "Save changes"}</button>
           </div>
         )}
       </Modal>
