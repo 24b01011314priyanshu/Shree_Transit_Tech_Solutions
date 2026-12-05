@@ -7,6 +7,9 @@ import Modal from "../../components/ui/Modal";
 import EmptyState from "../../components/ui/EmptyState";
 import Timeline from "../../components/ui/Timeline";
 import PageLoader from "../../components/common/PageLoader";
+import { ticketCode } from "../../utils/ticket";
+import ExportExcel from "../../components/ui/ExportExcel";
+import StarRating, { RATING_LABELS } from "../../components/ui/StarRating";
 
 // Admin sirf yahan tak ja sakta hai. COMPLETED / CANCELLED sirf user karega.
 const statuses = ["PENDING", "IN_PROGRESS", "AWAITING_CONFIRMATION"];
@@ -54,7 +57,10 @@ export default function AdminRequests() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-bold text-ink">Service requests</h2>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-xl font-bold text-ink">Service requests</h2>
+        <ExportExcel />
+      </div>
 
       <div className="flex flex-wrap gap-2">
         {filterOptions.map((s) => (
@@ -77,20 +83,24 @@ export default function AdminRequests() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
+                <th className="px-6 py-3">Ticket</th>
                 <th className="px-6 py-3">Title</th>
                 <th className="px-6 py-3">Client</th>
                 <th className="px-6 py-3">Service</th>
                 <th className="px-6 py-3">Status</th>
+                <th className="px-6 py-3">Rating</th>
                 <th className="px-6 py-3">Submitted</th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((r) => (
                 <tr key={r.id} onClick={() => openRequest(r)} className="cursor-pointer border-b border-line last:border-0 hover:bg-section">
+                  <td className="px-6 py-3.5 font-mono text-xs font-semibold text-brand-700">{ticketCode(r)}</td>
                   <td className="px-6 py-3.5 font-medium text-ink">{r.title}</td>
                   <td className="px-6 py-3.5 text-muted">{r.user?.name}</td>
                   <td className="px-6 py-3.5 text-muted">{r.service?.title}</td>
                   <td className="px-6 py-3.5"><Badge status={r.status}>{r.status.replaceAll("_", " ")}</Badge></td>
+                  <td className="px-6 py-3.5 text-muted">{r.rating ? `${r.rating}/5` : "—"}</td>
                   <td className="px-6 py-3.5 text-muted">{new Date(r.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}
@@ -99,7 +109,7 @@ export default function AdminRequests() {
         </div>
       )}
 
-      <Modal open={!!active} onClose={() => setActive(null)} title={active?.title} wide>
+      <Modal open={!!active} onClose={() => setActive(null)} title={active ? `${ticketCode(active)} · ${active.title}` : ""} wide>
         {active && (
           <div className="space-y-5">
             <div className="grid grid-cols-2 gap-4 text-sm">
@@ -112,6 +122,16 @@ export default function AdminRequests() {
               <p className="text-xs font-semibold uppercase text-muted">Description</p>
               <p className="mt-1.5 whitespace-pre-line text-sm text-ink/85">{active.description}</p>
             </div>
+            {active.rating && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                <p className="text-xs font-semibold uppercase text-emerald-700">Client satisfaction</p>
+                <div className="mt-1.5 flex items-center gap-3">
+                  <StarRating value={active.rating} size="h-4 w-4" />
+                  <span className="text-sm text-ink">{RATING_LABELS[active.rating]}</span>
+                </div>
+                {active.feedback && <p className="mt-1.5 text-sm text-ink/85">{active.feedback}</p>}
+              </div>
+            )}
             {["COMPLETED", "CANCELLED"].includes(active.status) ? (
               <p className="rounded-xl border border-line bg-section p-3 text-sm text-muted">
                 This request was closed by the client ({active.status.toLowerCase()}). No further changes allowed.

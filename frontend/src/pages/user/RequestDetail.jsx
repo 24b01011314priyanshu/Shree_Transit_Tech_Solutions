@@ -7,7 +7,9 @@ import Badge from "../../components/ui/Badge";
 import Modal from "../../components/ui/Modal";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Timeline from "../../components/ui/Timeline";
+import StarRating, { RATING_LABELS } from "../../components/ui/StarRating";
 import PageLoader from "../../components/common/PageLoader";
+import { ticketCode, fmtDate } from "../../utils/ticket";
 
 export default function RequestDetail() {
   const { id } = useParams();
@@ -15,9 +17,12 @@ export default function RequestDetail() {
   const [request, setRequest] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [dialog, setDialog] = useState(null); // "confirm" | "cancel"
+  const [cancelOpen, setCancelOpen] = useState(false);
   const [reopenOpen, setReopenOpen] = useState(false);
+  const [closeOpen, setCloseOpen] = useState(false);
   const [reason, setReason] = useState("");
+  const [rating, setRating] = useState(0);
+  const [feedback, setFeedback] = useState("");
 
   function load() {
     return api.get(`/requests/${id}`).then((res) => setRequest(res.data.request));
@@ -26,14 +31,17 @@ export default function RequestDetail() {
     load().finally(() => setLoading(false));
   }, [id]);
 
-  async function act(action, body = {}, successMsg) {
+  async function act(action, body, successMsg) {
     setBusy(true);
     try {
       await api.post(`/requests/${id}/${action}`, body);
       showToast(successMsg, "success");
-      setDialog(null);
+      setCancelOpen(false);
       setReopenOpen(false);
+      setCloseOpen(false);
       setReason("");
+      setRating(0);
+      setFeedback("");
       await load();
     } catch (err) {
       showToast(err.response?.data?.message || "Something went wrong.", "error");
@@ -58,14 +66,14 @@ export default function RequestDetail() {
         <div className="card border-violet-200 bg-violet-50">
           <p className="font-semibold text-violet-800">Our team has finished the work. Your confirmation is needed.</p>
           <p className="mt-1 text-sm text-violet-900/80">
-            This request stays open until you confirm. If something is missing, reopen it and tell us what is pending.
+            This ticket stays open until you confirm. Tell us how satisfied you are, or reopen it if something is missing.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <button disabled={busy} onClick={() => setDialog("confirm")} className="btn-primary">
-              <CheckCircle2 className="h-4 w-4" /> Confirm &amp; close
+            <button disabled={busy} onClick={() => setCloseOpen(true)} className="btn-primary">
+              <CheckCircle2 className="h-4 w-4" /> Confirm &amp; rate
             </button>
             <button disabled={busy} onClick={() => setReopenOpen(true)} className="btn-secondary">
-              <RotateCcw className="h-4 w-4" /> Reopen — something is pending
+              <RotateCcw className="h-4 w-4" /> Not satisfied — reopen
             </button>
           </div>
         </div>
@@ -74,7 +82,8 @@ export default function RequestDetail() {
       <div className="card space-y-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-ink">{request.title}</h2>
+            <p className="font-mono text-xs font-semibold text-brand-700">Ticket {ticketCode(request)}</p>
+            <h2 className="mt-1 text-xl font-bold text-ink">{request.title}</h2>
             <p className="mt-1 text-sm text-muted">{request.service?.title}</p>
           </div>
           <Badge status={request.status}>{request.status.replaceAll("_", " ")}</Badge>
@@ -95,7 +104,7 @@ export default function RequestDetail() {
             <p className="mt-1 text-ink">{request.timeline.replaceAll("_", " ")}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Submitted</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">Ticket generated</p>
             <p className="mt-1 text-ink">{new Date(request.createdAt).toLocaleString()}</p>
           </div>
           <div>
@@ -104,9 +113,22 @@ export default function RequestDetail() {
           </div>
         </div>
 
+        {request.rating && (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Your feedback</p>
+            <div className="mt-2 flex items-center gap-3">
+              <StarRating value={request.rating} size="h-5 w-5" />
+              <span className="text-sm text-ink">{RATING_LABELS[request.rating]}</span>
+            </div>
+            {request.feedback && <p className="mt-2 text-sm text-ink/85">{request.feedback}</p>}
+          </div>
+        )}
+
+        <p className="text-xs text-muted">This ticket and its history are kept until {fmtDate(request.expiresAt)}. Download the Excel from "My requests" to keep your own copy.</p>
+
         {canCancel && (
           <div className="border-t border-line pt-4">
-            <button disabled={busy} onClick={() => setDialog("cancel")} className="text-sm font-medium text-rose-600 hover:underline">
+            <button disabled={busy} onClick={() => setCancelOpen(true)} className="text-sm font-medium text-rose-600 hover:underline">
               Cancel this request
             </button>
           </div>
@@ -119,21 +141,40 @@ export default function RequestDetail() {
       </div>
 
       <ConfirmDialog
-        open={dialog === "confirm"}
-        title="Close this request?"
-        description="You are confirming the work is complete. The request will be marked COMPLETED."
-        confirmLabel="Yes, close it"
-        onCancel={() => setDialog(null)}
-        onConfirm={() => act("confirm", {}, "Request closed. Thank you!")}
-      />
-      <ConfirmDialog
-        open={dialog === "cancel"}
+        open={cancelOpen}
         title="Cancel this request?"
         description="Our team will be notified and work on this request will stop."
         confirmLabel="Yes, cancel"
-        onCancel={() => setDialog(null)}
+        onCancel={() => setCancelOpen(false)}
         onConfirm={() => act("cancel", {}, "Request cancelled.")}
       />
+
+      <Modal open={closeOpen} onClose={() => setCloseOpen(false)} title="Close this ticket">
+        <div className="space-y-4">
+          <div>
+            <p className="text-sm font-medium text-ink">How satisfied are you with the work?</p>
+            <div className="mt-2 flex items-center gap-3">
+              <StarRating value={rating} onChange={setRating} />
+              <span className="text-sm text-muted">{RATING_LABELS[rating]}</span>
+            </div>
+          </div>
+          <textarea
+            rows={3}
+            className="input"
+            placeholder="Any comments? (optional)"
+            value={feedback}
+            onChange={(e) => setFeedback(e.target.value)}
+          />
+          <p className="text-xs text-muted">Closing marks the ticket COMPLETED. This cannot be undone.</p>
+          <button
+            disabled={busy || !rating}
+            onClick={() => act("confirm", { rating, feedback }, "Ticket closed. Thank you for your feedback!")}
+            className="btn-primary w-full"
+          >
+            {busy ? "Closing..." : "Close ticket"}
+          </button>
+        </div>
+      </Modal>
 
       <Modal open={reopenOpen} onClose={() => setReopenOpen(false)} title="What is still pending?">
         <div className="space-y-4">

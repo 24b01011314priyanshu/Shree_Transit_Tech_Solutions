@@ -7,12 +7,15 @@ const {
   confirmComplete,
   reopenRequest,
   cancelRequest,
+  exportRequests,
 } = require("../controllers/requestController");
 const { protect, adminOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
 router.get("/", protect, getRequests);
+// "/export" ko "/:id" se PEHLE rakhna zaroori hai, warna "export" ko id samajh liya jayega
+router.get("/export", protect, exportRequests);
 router.get("/:id", protect, getRequestById);
 router.post("/", protect, createRequest);
 router.patch("/:id", protect, adminOnly, updateRequestStatus);

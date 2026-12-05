@@ -28,7 +28,7 @@ export default function Dashboard() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-ink">Welcome back, {user?.name?.split(" ")[0]} </h2>
+          <h2 className="text-xl font-bold text-ink">Welcome back, {user?.name?.split(" ")[0]} 👋</h2>
           <p className="mt-1 text-sm text-muted">Here's what's happening with your projects.</p>
         </div>
         <Link to="/dashboard/requests/new" className="btn-primary">

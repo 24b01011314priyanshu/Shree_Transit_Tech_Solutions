@@ -5,6 +5,8 @@ import api from "../../api/axios";
 import Badge from "../../components/ui/Badge";
 import EmptyState from "../../components/ui/EmptyState";
 import PageLoader from "../../components/common/PageLoader";
+import { ticketCode } from "../../utils/ticket";
+import ExportExcel from "../../components/ui/ExportExcel";
 
 const statuses = ["ALL", "PENDING", "IN_PROGRESS", "AWAITING_CONFIRMATION", "COMPLETED", "CANCELLED"];
 
@@ -23,9 +25,12 @@ export default function Requests() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="text-xl font-bold text-ink">My requests</h2>
-        <Link to="/dashboard/requests/new" className="btn-primary">
-          <PlusCircle className="h-4 w-4" /> New request
-        </Link>
+        <div className="flex flex-wrap items-end gap-3">
+          <ExportExcel />
+          <Link to="/dashboard/requests/new" className="btn-primary">
+            <PlusCircle className="h-4 w-4" /> New request
+          </Link>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -51,6 +56,7 @@ export default function Requests() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
+                <th className="px-6 py-3">Ticket</th>
                 <th className="px-6 py-3">Title</th>
                 <th className="px-6 py-3">Service</th>
                 <th className="px-6 py-3">Budget</th>
@@ -61,6 +67,7 @@ export default function Requests() {
             <tbody>
               {filtered.map((r) => (
                 <tr key={r.id} className="border-b border-line last:border-0 hover:bg-section">
+                  <td className="px-6 py-3.5 font-mono text-xs font-semibold text-brand-700">{ticketCode(r)}</td>
                   <td className="px-6 py-3.5">
                     <Link to={`/dashboard/requests/${r.id}`} className="font-medium text-ink hover:text-brand-600">
                       {r.title}

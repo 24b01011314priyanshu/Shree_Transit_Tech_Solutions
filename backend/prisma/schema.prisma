@@ -73,12 +73,16 @@ model Service {
 
 model ServiceRequest {
   id          String        @id @default(cuid())
+  ticketNo    Int           @unique @default(autoincrement())
   title       String
   description String
   budget      BudgetRange
   timeline    Timeline
   status      RequestStatus @default(PENDING)
   adminNote   String?
+  rating      Int?          // user ki satisfaction (1-5), close karte waqt
+  feedback    String?       // user ka optional comment
+  closedAt    DateTime?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
