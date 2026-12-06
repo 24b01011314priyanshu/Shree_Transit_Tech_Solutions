@@ -28,9 +28,9 @@ const process = [
 ];
 
 const testimonials = [
-  { name: "Priya Sharma", role: "COO, Fintech SaaS", quote: "Shree Transit Tech Solutions rebuilt our monitoring dashboard in eight weeks and it has not gone down since launch." },
-  { name: "David Chen", role: "Founder, Retail Co.", quote: "Our checkout conversion went up over 30% after the redesign. The team communicated clearly at every step." },
-  { name: "Amara Okafor", role: "Head of Ops, Logistics", quote: "The AI support system paid for itself within the first quarter. Genuinely useful engineering, not hype." },
+  // { name: "Priya Sharma", role: "COO, Fintech SaaS", quote: "Shree Transit Tech Solutions rebuilt our monitoring dashboard in eight weeks and it has not gone down since launch." },
+  // { name: "David Chen", role: "Founder, Retail Co.", quote: "Our checkout conversion went up over 30% after the redesign. The team communicated clearly at every step." },
+  // { name: "Amara Okafor", role: "Head of Ops, Logistics", quote: "The AI support system paid for itself within the first quarter. Genuinely useful engineering, not hype." },
 ];
 
 const techStack = ["FIDS", "Node.js", "PostgreSQL", "IMS", "AMC", "SITC", "Next.js", "React.js"];
