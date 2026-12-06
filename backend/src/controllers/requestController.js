@@ -215,7 +215,13 @@ const fmt = (d) => (d ? new Date(d).toLocaleString("en-IN", IST) : "");
 const who = (role) => (role === "ADMIN" ? "Service provider" : "User");
 const pretty = (s) => (s ? s.replaceAll("_", " ") : "");
 
+function styleHeader(row) {
+  row.font = { bold: true, color: { argb: "FFFFFFFF" } };
+  row.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2563EB" } };
+}
+
 // USER: apni saari tickets, ADMIN: sabki. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD
+// Excel mein: 1 "Summary" sheet + HAR TICKET ka apna alag sheet (TKT-0001, TKT-0002, ...)
 const exportRequests = asyncHandler(async (req, res) => {
   const isAdmin = req.user.role === "ADMIN";
   const where = isAdmin ? {} : { userId: req.user.id };
@@ -250,67 +256,87 @@ const exportRequests = asyncHandler(async (req, res) => {
   wb.creator = "NovaTech";
   wb.created = new Date();
 
-  // Sheet 1: har ticket ki ek line
-  const ws = wb.addWorksheet("Tickets");
-  const cols = [{ header: "Ticket No", key: "ticket", width: 12 }, { header: "Title", key: "title", width: 32 }, { header: "Service", key: "service", width: 22 }];
-  if (isAdmin) cols.push({ header: "Client", key: "client", width: 22 }, { header: "Client email", key: "email", width: 28 });
+  // ---- Sheet 1: Summary (har ticket ki ek line) ----
+  const ws = wb.addWorksheet("Summary");
+  const cols = [
+    { header: "Ticket No", key: "ticket", width: 12 },
+    { header: "Title", key: "title", width: 32 },
+    { header: "Service", key: "service", width: 22 },
+  ];
+  if (isAdmin) cols.push({ header: "Client", key: "client", width: 22 });
   cols.push(
-    { header: "Budget", key: "budget", width: 16 },
-    { header: "Timeline", key: "timeline", width: 18 },
     { header: "Current status", key: "status", width: 22 },
     { header: "Ticket generated on", key: "created", width: 22 },
-    { header: "Last updated", key: "updated", width: 22 },
     { header: "Closed on", key: "closed", width: 22 },
-    { header: "Satisfaction (1-5)", key: "rating", width: 18 },
-    { header: "User feedback", key: "feedback", width: 36 },
-    { header: "Total updates", key: "count", width: 14 },
-    { header: "Kept until", key: "expires", width: 22 }
+    { header: "Satisfaction (1-5)", key: "rating", width: 18 }
   );
   ws.columns = cols;
+  styleHeader(ws.getRow(1));
+  ws.views = [{ state: "frozen", ySplit: 1 }];
 
-  // Sheet 2: har update ki ek line (poori history)
-  const wt = wb.addWorksheet("Timeline");
-  const tcols = [{ header: "Ticket No", key: "ticket", width: 12 }, { header: "Title", key: "title", width: 30 }];
-  if (isAdmin) tcols.push({ header: "Client", key: "client", width: 22 });
-  tcols.push(
-    { header: "Date & time", key: "when", width: 22 },
-    { header: "Updated by", key: "by", width: 18 },
-    { header: "Person name", key: "name", width: 22 },
-    { header: "From status", key: "from", width: 22 },
-    { header: "To status", key: "to", width: 22 },
-    { header: "Update / note", key: "note", width: 60 }
-  );
-  wt.columns = tcols;
-
+  // ---- Har ticket ka alag sheet ----
   for (const r of requests) {
-    ws.addRow({
-      ticket: tk(r), title: r.title, service: r.service?.title || "",
-      client: r.user?.name, email: r.user?.email,
-      budget: pretty(r.budget), timeline: pretty(r.timeline), status: pretty(r.status),
-      created: fmt(r.createdAt), updated: fmt(r.updatedAt), closed: fmt(r.closedAt),
-      rating: r.rating ?? "", feedback: r.feedback || "", count: r.updates.length,
-      expires: fmt(expiryOf(r.createdAt)),
+    const code = tk(r);
+    const row = ws.addRow({
+      ticket: { text: code, hyperlink: `#'${code}'!A1` }, // click karke us ticket ke sheet par jao
+      title: r.title,
+      service: r.service?.title || "",
+      client: r.user?.name,
+      status: pretty(r.status),
+      created: fmt(r.createdAt),
+      closed: fmt(r.closedAt),
+      rating: r.rating ?? "",
     });
+    row.getCell(1).font = { color: { argb: "FF2563EB" }, underline: true };
 
-    // Purani tickets (timeline feature se pehle ki) ke liye kam se kam "created" entry
+    const sh = wb.addWorksheet(code);
+    sh.getColumn(1).width = 24;
+    sh.getColumn(2).width = 20;
+    sh.getColumn(3).width = 22;
+    sh.getColumn(4).width = 32;
+    sh.getColumn(5).width = 60;
+
+    // Upar ticket ki details
+    const info = [
+      ["Ticket", code],
+      ["Title", r.title],
+      ["Service", r.service?.title || ""],
+    ];
+    if (isAdmin) info.push(["Client", `${r.user?.name || ""} (${r.user?.email || ""})`]);
+    info.push(
+      ["Current status", pretty(r.status)],
+      ["Ticket generated on", fmt(r.createdAt)],
+      ["Last updated", fmt(r.updatedAt)],
+      ["Closed on", fmt(r.closedAt)],
+      ["Satisfaction (1-5)", r.rating ?? ""],
+      ["User feedback", r.feedback || ""]
+    );
+    for (const [label, value] of info) {
+      const ir = sh.addRow([label, value]);
+      ir.getCell(1).font = { bold: true };
+      sh.mergeCells(ir.number, 2, ir.number, 5);
+      ir.getCell(2).alignment = { horizontal: "left", wrapText: true };
+    }
+    sh.getRow(1).getCell(2).font = { bold: true, size: 14 };
+
+    sh.addRow([]);
+
+    // Neeche activity log (user + service provider dono ki taraf se)
+    const head = sh.addRow(["Date & time", "Updated by", "Person name", "Status", "Update / note"]);
+    styleHeader(head);
+
+    // Purani tickets (timeline feature se pehle ki) ke liye kam se kam "generated" entry
     const entries = r.updates.length
       ? r.updates
       : [{ createdAt: r.createdAt, actorRole: "USER", actorName: r.user?.name || "", fromStatus: null, toStatus: "PENDING", note: "Ticket generated — request submitted" }];
 
     for (const u of entries) {
-      wt.addRow({
-        ticket: tk(r), title: r.title, client: r.user?.name,
-        when: fmt(u.createdAt), by: who(u.actorRole), name: u.actorName,
-        from: pretty(u.fromStatus), to: pretty(u.toStatus), note: u.note || "",
-      });
+      const statusText = u.fromStatus && u.fromStatus !== u.toStatus
+        ? `${pretty(u.fromStatus)} → ${pretty(u.toStatus)}`
+        : pretty(u.toStatus);
+      const er = sh.addRow([fmt(u.createdAt), who(u.actorRole), u.actorName, statusText, u.note || ""]);
+      er.alignment = { vertical: "top", wrapText: true };
     }
-  }
-
-  for (const sheet of [ws, wt]) {
-    sheet.getRow(1).font = { bold: true, color: { argb: "FFFFFFFF" } };
-    sheet.getRow(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2563EB" } };
-    sheet.views = [{ state: "frozen", ySplit: 1 }];
-    sheet.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: sheet.columnCount } };
   }
 
   const stamp = new Date().toISOString().slice(0, 10);
