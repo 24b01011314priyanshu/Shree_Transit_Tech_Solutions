@@ -220,44 +220,14 @@ function styleHeader(row) {
   row.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF2563EB" } };
 }
 
-// USER: apni saari tickets, ADMIN: sabki. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD
-// Excel mein: 1 "Summary" sheet + HAR TICKET ka apna alag sheet (TKT-0001, TKT-0002, ...)
-const exportRequests = asyncHandler(async (req, res) => {
-  const isAdmin = req.user.role === "ADMIN";
-  const where = isAdmin ? {} : { userId: req.user.id };
-
-  const { from, to } = req.query;
-  if (from || to) {
-    where.createdAt = {};
-    if (from) {
-      const d = new Date(from);
-      if (isNaN(d)) return res.status(400).json({ success: false, message: "Invalid 'from' date" });
-      where.createdAt.gte = d;
-    }
-    if (to) {
-      const d = new Date(to);
-      if (isNaN(d)) return res.status(400).json({ success: false, message: "Invalid 'to' date" });
-      d.setHours(23, 59, 59, 999);
-      where.createdAt.lte = d;
-    }
-  }
-
-  const requests = await prisma.serviceRequest.findMany({
-    where,
-    orderBy: { ticketNo: "asc" },
-    include: {
-      service: { select: { title: true } },
-      user: { select: { name: true, email: true } },
-      updates: { orderBy: { createdAt: "asc" } },
-    },
-  });
-
+// Excel banata hai: (optional) "Summary" sheet + HAR TICKET ka apna alag sheet (TKT-0001, ...)
+function buildWorkbook(requests, isAdmin, { summary = true } = {}) {
   const wb = new ExcelJS.Workbook();
   wb.creator = "NovaTech";
   wb.created = new Date();
 
   // ---- Sheet 1: Summary (har ticket ki ek line) ----
-  const ws = wb.addWorksheet("Summary");
+  const ws = summary ? wb.addWorksheet("Summary") : null;
   const cols = [
     { header: "Ticket No", key: "ticket", width: 12 },
     { header: "Title", key: "title", width: 32 },
@@ -270,24 +240,28 @@ const exportRequests = asyncHandler(async (req, res) => {
     { header: "Closed on", key: "closed", width: 22 },
     { header: "Satisfaction (1-5)", key: "rating", width: 18 }
   );
-  ws.columns = cols;
-  styleHeader(ws.getRow(1));
-  ws.views = [{ state: "frozen", ySplit: 1 }];
+  if (ws) {
+    ws.columns = cols;
+    styleHeader(ws.getRow(1));
+    ws.views = [{ state: "frozen", ySplit: 1 }];
+  }
 
   // ---- Har ticket ka alag sheet ----
   for (const r of requests) {
     const code = tk(r);
-    const row = ws.addRow({
-      ticket: { text: code, hyperlink: `#'${code}'!A1` }, // click karke us ticket ke sheet par jao
-      title: r.title,
-      service: r.service?.title || "",
-      client: r.user?.name,
-      status: pretty(r.status),
-      created: fmt(r.createdAt),
-      closed: fmt(r.closedAt),
-      rating: r.rating ?? "",
-    });
-    row.getCell(1).font = { color: { argb: "FF2563EB" }, underline: true };
+    if (ws) {
+      const row = ws.addRow({
+        ticket: { text: code, hyperlink: `#'${code}'!A1` }, // click karke us ticket ke sheet par jao
+        title: r.title,
+        service: r.service?.title || "",
+        client: r.user?.name,
+        status: pretty(r.status),
+        created: fmt(r.createdAt),
+        closed: fmt(r.closedAt),
+        rating: r.rating ?? "",
+      });
+      row.getCell(1).font = { color: { argb: "FF2563EB" }, underline: true };
+    }
 
     const sh = wb.addWorksheet(code);
     sh.getColumn(1).width = 24;
@@ -339,14 +313,61 @@ const exportRequests = asyncHandler(async (req, res) => {
     }
   }
 
-  const stamp = new Date().toISOString().slice(0, 10);
+  return wb;
+}
+
+async function sendWorkbook(res, wb, filename) {
   res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-  res.setHeader("Content-Disposition", `attachment; filename="tickets-${stamp}.xlsx"`);
+  res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
   await wb.xlsx.write(res);
   res.end();
+}
+
+const ticketInclude = {
+  service: { select: { title: true } },
+  user: { select: { name: true, email: true } },
+  updates: { orderBy: { createdAt: "asc" } },
+};
+
+// USER: sirf APNI tickets, ADMIN: sabki. Optional ?from=YYYY-MM-DD&to=YYYY-MM-DD
+const exportRequests = asyncHandler(async (req, res) => {
+  const isAdmin = req.user.role === "ADMIN";
+  const where = isAdmin ? {} : { userId: req.user.id };
+
+  const { from, to } = req.query;
+  if (from || to) {
+    where.createdAt = {};
+    if (from) {
+      const d = new Date(from);
+      if (isNaN(d)) return res.status(400).json({ success: false, message: "Invalid 'from' date" });
+      where.createdAt.gte = d;
+    }
+    if (to) {
+      const d = new Date(to);
+      if (isNaN(d)) return res.status(400).json({ success: false, message: "Invalid 'to' date" });
+      d.setHours(23, 59, 59, 999);
+      where.createdAt.lte = d;
+    }
+  }
+
+  const requests = await prisma.serviceRequest.findMany({ where, orderBy: { ticketNo: "asc" }, include: ticketInclude });
+  const wb = buildWorkbook(requests, isAdmin);
+  await sendWorkbook(res, wb, `tickets-${new Date().toISOString().slice(0, 10)}.xlsx`);
+});
+
+// USER: apni EK ticket ka Excel (ADMIN: kisi bhi ek ticket ka)
+const exportOneRequest = asyncHandler(async (req, res) => {
+  const isAdmin = req.user.role === "ADMIN";
+  const request = await prisma.serviceRequest.findUnique({ where: { id: req.params.id }, include: ticketInclude });
+  if (!request) return res.status(404).json({ success: false, message: "Request not found" });
+  if (!isAdmin && request.userId !== req.user.id) {
+    return res.status(403).json({ success: false, message: "Not authorized to download this ticket" });
+  }
+  const wb = buildWorkbook([request], isAdmin, { summary: false });
+  await sendWorkbook(res, wb, `${tk(request)}.xlsx`);
 });
 
 module.exports = {
   getRequests, getRequestById, createRequest, updateRequestStatus,
-  confirmComplete, reopenRequest, cancelRequest, exportRequests,
+  confirmComplete, reopenRequest, cancelRequest, exportRequests, exportOneRequest,
 };

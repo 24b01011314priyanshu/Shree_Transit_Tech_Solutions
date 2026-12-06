@@ -8,6 +8,7 @@ const {
   reopenRequest,
   cancelRequest,
   exportRequests,
+  exportOneRequest,
 } = require("../controllers/requestController");
 const { protect, adminOnly } = require("../middleware/auth");
 
@@ -17,6 +18,7 @@ router.get("/", protect, getRequests);
 // "/export" ko "/:id" se PEHLE rakhna zaroori hai, warna "export" ko id samajh liya jayega
 router.get("/export", protect, exportRequests);
 router.get("/:id", protect, getRequestById);
+router.get("/:id/export", protect, exportOneRequest);
 router.post("/", protect, createRequest);
 router.patch("/:id", protect, adminOnly, updateRequestStatus);
 

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Download } from "lucide-react";
 import api from "../../api/axios";
 import { useToast } from "../../context/ToastContext";
-import { downloadTicketsExcel } from "../../utils/ticket";
+import { downloadTicketsExcel, downloadErrorMessage } from "../../utils/ticket";
 
 // Optional date range; khali chhodo to shuru se aaj tak ka sab kuch
 export default function ExportExcel() {
@@ -18,8 +18,8 @@ export default function ExportExcel() {
       if (from) params.from = from;
       if (to) params.to = to;
       await downloadTicketsExcel(api, params);
-    } catch {
-      showToast("Could not download the Excel file.", "error");
+    } catch (err) {
+      showToast(await downloadErrorMessage(err), "error");
     } finally {
       setBusy(false);
     }

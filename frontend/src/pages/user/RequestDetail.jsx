@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, RotateCcw } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Download, RotateCcw } from "lucide-react";
 import api from "../../api/axios";
 import { useToast } from "../../context/ToastContext";
 import Badge from "../../components/ui/Badge";
@@ -9,7 +9,7 @@ import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Timeline from "../../components/ui/Timeline";
 import StarRating, { RATING_LABELS } from "../../components/ui/StarRating";
 import PageLoader from "../../components/common/PageLoader";
-import { ticketCode, fmtDate } from "../../utils/ticket";
+import { ticketCode, fmtDate, downloadTicketExcel, downloadErrorMessage } from "../../utils/ticket";
 
 export default function RequestDetail() {
   const { id } = useParams();
@@ -50,6 +50,17 @@ export default function RequestDetail() {
     }
   }
 
+  async function handleDownload() {
+    setBusy(true);
+    try {
+      await downloadTicketExcel(api, request);
+    } catch (err) {
+      showToast(await downloadErrorMessage(err), "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (loading) return <PageLoader />;
   if (!request) return <p className="text-muted">Request not found.</p>;
 
@@ -58,9 +69,14 @@ export default function RequestDetail() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <Link to="/dashboard/requests" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-brand-600">
-        <ArrowLeft className="h-4 w-4" /> Back to requests
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link to="/dashboard/requests" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-brand-600">
+          <ArrowLeft className="h-4 w-4" /> Back to requests
+        </Link>
+        <button disabled={busy} onClick={handleDownload} className="btn-secondary">
+          <Download className="h-4 w-4" /> Download this ticket (Excel)
+        </button>
+      </div>
 
       {awaiting && (
         <div className="card border-violet-200 bg-violet-50">
