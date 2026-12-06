@@ -124,7 +124,12 @@ export default function RequestDetail() {
           </div>
         )}
 
-        <p className="text-xs text-muted">This ticket and its history are kept until {fmtDate(request.expiresAt)}. Download the Excel from "My requests" to keep your own copy.</p>
+        <p className="text-xs text-muted">
+          {request.expiresAt
+            ? `This ticket and its history are kept until ${fmtDate(request.expiresAt)}. `
+            : "This ticket and its history are saved. "}
+          You can download the full history as Excel from "My requests".
+        </p>
 
         {canCancel && (
           <div className="border-t border-line pt-4">
